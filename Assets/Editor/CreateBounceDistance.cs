@@ -28,7 +28,9 @@ public static class CreateBounceDistance
         }
 
         Vector3 start = ball.transform.localPosition;
-        float groundY = 0.5f;
+        // La plataforma (Cube) tiene centro Y=1 y escala Y=2.5 -> superficie en 2.25.
+        // La pelota tiene radio 0.5 -> centro en contacto = 2.75.
+        float groundY = 2.75f;
 
         AnimationClip clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(ClipPath);
         if (clip == null)
@@ -44,11 +46,12 @@ public static class CreateBounceDistance
         clip.frameRate = 24f;
         clip.wrapMode = WrapMode.Loop;
 
-        // 3+ rebotes: contactos en 0.6, 1.6 y 2.6 s; alturas cada vez menores.
+        // 4 contactos: 0.6, 1.6, 2.6 y 3.35/3.6 s; alturas cada vez menores.
         float[] times = { 0f, 0.6f, 1.15f, 1.6f, 2.05f, 2.6f, 3.0f, 3.35f, 3.6f };
-        float[] heights = { start.y, groundY, 2.2f, groundY, 1.45f, groundY, 0.95f, groundY, groundY };
-        float[] scalesY = { 1f, 0.8f, 1f, 0.8f, 1f, 0.8f, 1.2f, 1f, 1f };
-        float endX = start.x + 9f;
+        float[] heights = { start.y, groundY, 4.2f, groundY, 3.6f, groundY, 3.1f, groundY, groundY };
+        float[] scalesY = { 1f, 0.85f, 1f, 0.85f, 1f, 0.85f, 1.15f, 1f, 1f };
+        // La plataforma va de X=-9.17 a X=0.83; nos quedamos dentro de ella.
+        float endX = start.x + 4f;
         float z = start.z;
 
         AnimationCurve curveX = new AnimationCurve();
