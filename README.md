@@ -14,7 +14,7 @@
 - El clip anima la posición X, Y, Z y la escala Y de la pelota:
   - La pelota avanza ~4 unidades sobre la plataforma (movimiento en X, sin salirse de ella).
   - Toca la plataforma 4 veces (en 0.6 s, 1.6 s, 2.6 s y 3.35/3.6 s), cumpliendo con el mínimo de 3 rebotes.
-  - El centro de la pelota en el contacto está en Y = 2.75 (superficie de la plataforma en 2.25 + radio 0.5), así que no la atraviesa.
+  - El centro de la pelota en el contacto se ajusta a su escala: Y = 2.675 cuando está aplastada (escala 0.85) y Y = 2.75 cuando no lo está. Así la base siempre toca la superficie (Y = 2.25) sin atravesarla ni dejar hueco.
   - Cada salto es más bajo (4.2 → 3.6 → 3.1), lo que simula pérdida de energía.
   - En el contacto la pelota se aplasta un poco (escala Y de 0.85 a 1.15) para dar sensación de rebote.
 - El clip está en **Loop**, así que se repite mientras la escena esté en Play.
