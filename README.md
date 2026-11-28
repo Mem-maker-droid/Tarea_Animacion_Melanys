@@ -1,4 +1,4 @@
-# Tarea de Animación — Bounce_Distance
+# Tarea de Animación 
 
 **Versión de Unity:** 2020.3.19f1 (la que pide el proyecto original).
 
